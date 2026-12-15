@@ -33,13 +33,19 @@ Recebem dados prontos: quem usa resolve as artes, as regras e os textos do jogo.
 | `CgTags` | Tags como etiquetas pequenas ou, com `ghost`, chips sobre o roxo. |
 | `CgPlayerName` | Nome com até duas artes ao fundo, o texto de baixo (`sub`) e a faixa na cor de destaque (`accent`, cor ou gradiente CSS). `arts`: `{ key, url, focus }` (foco de `@countergamehouse/libs/arte`). Slots `#tags` (ao lado do nome) e `#end` (à direita). Tamanhos `sm`, `md`, `lg`, `tv`. As classes `pn`, `pn__name`, `pn__nm`, `pn__cmd`, `pn__txt`, `pn--art` são públicas para as páginas ajustarem. |
 | `CgStandingsTable` | Classificação em bloco: `columns` (`key`, `label`, `kind`, `width`, `mobileWidth`, `value`), `rows`, linha do corte (`cut-after`), `dim` (drop) e `podium`. Cada coluna aceita um slot com o nome da `key` (`#player="{ row }"`). Slots `#sub`, `#actions` e `#foot`. |
+| `CgTvStandings` | Classificação no telão: as linhas dividem a altura da tela; uma coluna (com `#aside` ao lado) ou duas (`split`); `highlight` pinta a linha de amarelo (campeão). Mesmas colunas do `CgStandingsTable`, com `width` para o telão. Numa janela pequena, vira lista com as colunas que têm `mobileWidth`. |
+| `CgTvChampion` | Campeão em destaque ao lado do `CgTvStandings`: troféu, nome (slot), números (`stats`) e resumo. |
+| `CgTagFilter` | Botão "Tags" com o menu para escolher (qualquer uma / todas, busca) e as escolhidas como chips (`v-model:selected`, `v-model:match-all`, `tags`, `match-label`). Usa as regras de tags do `@countergamehouse/libs`. |
+| `CgNoticesModal` | Janela de novidades (`avisos`, `lidas`, `title`, `v-model:open`); emite `read` com os ids marcados. Quem usa decide quando abrir e onde guarda. |
+| `CgArtFocusEditor` | Ajuste à mão do foco das artes (arrastar o ponto ou setas); emite `change(key, foco)` ou `undefined` para voltar ao automático. |
+| `CgShareImageModal` | Janela para compartilhar uma imagem pronta: prévia, Compartilhar (celular), Copiar e Baixar PNG. Slots `#before` e `#note`. |
 
 ```ts
-import type { CgArt, CgColumn } from '@countergamehouse/components/app/types'
+import type { CgArt, CgColumn, CgNotice } from '@countergamehouse/components/app/types'
 ```
 
-`CgPlayerName` usa a conta de posição das artes de `@countergamehouse/libs/arte/focus`: quem usa esse
-componente precisa ter o `@countergamehouse/libs` instalado (dependência opcional). Ícones dos
+`CgPlayerName`, `CgArtFocusEditor` e `CgTagFilter` usam o `@countergamehouse/libs` (posição das artes e
+regras de tags): quem usa esses componentes precisa tê-lo instalado (dependência opcional). Ícones dos
 componentes estão em `icon.clientBundle.icons` (o scan do app não olha dentro do `node_modules`):
 ícone novo num componente entra nessa lista.
 

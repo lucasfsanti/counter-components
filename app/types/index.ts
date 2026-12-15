@@ -32,3 +32,10 @@ export interface CgColumn<R = unknown> {
   /** Texto da célula quando não há slot. */
   value?: (row: R) => string | number
 }
+
+/** Um aviso da janela de novidades (`CgNoticesModal`). */
+export interface CgNotice {
+  /** Começa pela data do aviso (AAAA-MM-DD…). */
+  id: string
+  itens: { titulo: string; texto: string }[]
+}
