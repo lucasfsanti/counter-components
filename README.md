@@ -82,3 +82,10 @@ No CSS, o mesmo caminho funciona em `url('@countergamehouse/components/app/asset
   `~/` apontaria para o app, não para o layer.
 - Mudança visível nos apps é versão nova (tag `vX.Y.Z`); cada app atualiza
   quando quiser.
+
+## Versões
+
+A cada merge na `main`, a Action `Release` (`.github/workflows/release.yml`) cria a tag `vX.Y.Z` e a release do
+GitHub, com as notas dos PRs. A versão é a do `package.json` quando ela for maior que a última tag; senão, a última
+tag com o último número + 1 (ex.: `v0.3.0` → `v0.3.1`). Para uma versão com novidade (número do meio), troque a
+`version` do `package.json` no próprio PR. Os apps passam a usar a versão nova trocando o `#vX.Y.Z` no `package.json`.
