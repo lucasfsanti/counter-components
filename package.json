@@ -1,7 +1,7 @@
 {
   "name": "@countergamehouse/components",
-  "version": "0.1.0",
-  "description": "Identidade visual da Counter Game House para os apps Nuxt (pareadores, timer e telão): fontes, cores, tema do Nuxt UI, classes cg-* e imagens da marca.",
+  "version": "0.2.0",
+  "description": "Identidade visual da Counter Game House para os apps Nuxt (pareadores, timer e telão): fontes, cores, tema do Nuxt UI, classes cg-*, imagens da marca e componentes comuns (moldura do app, nome do jogador, tabela de classificação).",
   "type": "module",
   "private": true,
   "main": "./nuxt.config.ts",
@@ -18,6 +18,16 @@
   "peerDependencies": {
     "@nuxt/fonts": ">=0.12.1",
     "@nuxt/ui": "^4.3.0",
-    "nuxt": "^4.2.2"
+    "nuxt": "^4.2.2",
+    "@countergamehouse/libs": "*",
+    "@iconify-json/ic": "*"
+  },
+  "peerDependenciesMeta": {
+    "@countergamehouse/libs": {
+      "optional": true
+    },
+    "@iconify-json/ic": {
+      "optional": true
+    }
   }
 }
