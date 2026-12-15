@@ -16,13 +16,39 @@ Só visual: nenhuma regra de torneio, dado ou acesso à nuvem (isso fica em
 | Tema dos componentes do Nuxt UI: botões em pílula, cards, janelas, campos, alertas, abas | `app/app.config.ts` |
 | Tema claro único, fontes sem provedor externo, ícones internos do Nuxt UI empacotados | `nuxt.config.ts` |
 | Logos e estampas | `app/assets/img/brand/` |
+| Componentes comuns (abaixo) | `app/components/`, tipos em `app/types/` |
+
+## Componentes
+
+Entram sozinhos (auto-import do Nuxt) em quem usa o layer, todos com o prefixo `Cg`.
+Recebem dados prontos: quem usa resolve as artes, as regras e os textos do jogo.
+
+| Componente | Para quê |
+|---|---|
+| `CgAppHeader` | Barra escura do topo: submarca, selo do app (`kicker` + `title`), abas (`#nav`) e botões redondos (`#actions`, classe `cg-top__btn`). No celular as abas ficam presas no topo. |
+| `CgAppFooter` | Rodapé com "Counter Game House · App vX" (`app`, `version`), `#extra` logo depois da versão, slot padrão para outros `<span>` e o crédito. |
+| `CgTicker` | Faixa amarela com texto correndo (`items`, `label`). |
+| `CgPager` | Paginação embaixo de blocos e listas (`v-model:page`, `total`, `page-size`, `standalone`). Some se tudo cabe numa página. |
+| `CgPasteButton` | Botão "Colar" que lê a área de transferência e emite `paste` (`label`, `empty-hint`). |
+| `CgTags` | Tags como etiquetas pequenas ou, com `ghost`, chips sobre o roxo. |
+| `CgPlayerName` | Nome com até duas artes ao fundo, o texto de baixo (`sub`) e a faixa na cor de destaque (`accent`, cor ou gradiente CSS). `arts`: `{ key, url, focus }` (foco de `@countergamehouse/libs/arte`). Slots `#tags` (ao lado do nome) e `#end` (à direita). Tamanhos `sm`, `md`, `lg`, `tv`. As classes `pn`, `pn__name`, `pn__nm`, `pn__cmd`, `pn__txt`, `pn--art` são públicas para as páginas ajustarem. |
+| `CgStandingsTable` | Classificação em bloco: `columns` (`key`, `label`, `kind`, `width`, `mobileWidth`, `value`), `rows`, linha do corte (`cut-after`), `dim` (drop) e `podium`. Cada coluna aceita um slot com o nome da `key` (`#player="{ row }"`). Slots `#sub`, `#actions` e `#foot`. |
+
+```ts
+import type { CgArt, CgColumn } from '@countergamehouse/components/app/types'
+```
+
+`CgPlayerName` usa a conta de posição das artes de `@countergamehouse/libs/arte/focus`: quem usa esse
+componente precisa ter o `@countergamehouse/libs` instalado (dependência opcional). Ícones dos
+componentes estão em `icon.clientBundle.icons` (o scan do app não olha dentro do `node_modules`):
+ícone novo num componente entra nessa lista.
 
 ## Como usar
 
 ```jsonc
 // package.json
 "dependencies": {
-  "@countergamehouse/components": "github:lucasfsanti/counter-components#v0.1.0"
+  "@countergamehouse/components": "git+https://github.com/lucasfsanti/counter-components.git#v0.2.0"
 }
 ```
 
@@ -50,10 +76,3 @@ No CSS, o mesmo caminho funciona em `url('@countergamehouse/components/app/asset
   `~/` apontaria para o app, não para o layer.
 - Mudança visível nos apps é versão nova (tag `vX.Y.Z`); cada app atualiza
   quando quiser.
-
-## Enquanto o repositório não existe
-
-O pacote mora em `pacotes/counter-components` na branch do pareador e entra
-como `"file:pacotes/counter-components"`. Para levar ao repositório próprio:
-copiar esta pasta para a raiz do `counter-components`, criar a tag `v0.1.0` e
-trocar a dependência do pareador para `github:lucasfsanti/counter-components#v0.1.0`.

@@ -24,8 +24,8 @@ export default defineNuxtConfig({
   },
 
   // Empacota os ícones no build para funcionar sem internet no local do evento.
-  // Os que o app usa entram pelo scan; aqui vão os internos do Nuxt UI, que não
-  // aparecem no código dos apps.
+  // Os que o app usa entram pelo scan; aqui vão os internos do Nuxt UI e os dos
+  // componentes deste layer (o scan não olha dentro do node_modules).
   icon: {
     clientBundle: {
       scan: true,
@@ -65,6 +65,8 @@ export default defineNuxtConfig({
         'lucide:triangle-alert',
         'lucide:upload',
         'lucide:x',
+        // CgPasteButton
+        'ic:round-content-paste',
       ],
     },
   },
