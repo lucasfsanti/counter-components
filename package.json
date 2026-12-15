@@ -1,6 +1,6 @@
 {
   "name": "@countergamehouse/components",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Identidade visual da Counter Game House para os apps Nuxt (pareadores, timer e telão): fontes, cores, tema do Nuxt UI, classes cg-*, imagens da marca e componentes comuns (moldura do app, nome do jogador, tabela de classificação).",
   "type": "module",
   "private": true,
